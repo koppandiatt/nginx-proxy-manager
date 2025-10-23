@@ -8,14 +8,20 @@
 
         <!-- New Key Modal (shown after creation) -->
         <div id="new-key-modal" class="alert alert-success" style="display: none;">
-            <h5>API Key Created Successfully!</h5>
-            <p><strong>Important:</strong> This is the only time you'll see this key. Please copy it now and store it securely.</p>
+            <h5><i class="fe fe-check-circle"></i> API Key Created Successfully!</h5>
+            <p><strong><i class="fe fe-alert-triangle"></i> Important:</strong> This is the only time you'll see this key. Please copy it now and store it securely.</p>
             <div class="form-group">
                 <label class="form-label" for="new-key-value">Your API Key:</label>
-                <input type="text" id="new-key-value" class="form-control" readonly autocomplete="off">
+                <div class="input-group">
+                    <input type="text" id="new-key-value" class="form-control" readonly autocomplete="off" style="font-family: monospace; font-size: 14px; background-color: #f8f9fa;">
+                    <div class="input-group-append">
+                        <button type="button" class="btn btn-primary copy-key" title="Copy to clipboard">
+                            <i class="fe fe-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
             </div>
-            <button type="button" class="btn btn-sm btn-primary copy-key">Copy to Clipboard</button>
-            <button type="button" class="btn btn-sm btn-secondary close-key-modal">Close</button>
+            <button type="button" class="btn btn-secondary close-key-modal">I've copied the key, close this</button>
         </div>
 
         <!-- Create New API Key Form -->
