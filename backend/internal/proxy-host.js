@@ -492,7 +492,8 @@ const internalProxyHost = {
 				return query.then(utils.omitRow(omissions()));
 			})
 			.then((row) => {
-				if (!row) {
+				// Check if row exists and has an id (empty object {} is truthy but has no id)
+				if (!row || !row.id) {
 					return null;
 				}
 				return internalHost.cleanRowCertificateMeta(row);
