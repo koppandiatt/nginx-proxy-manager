@@ -106,14 +106,14 @@ router
 	 */
 	.get((req, res, next) => {
 		validator({
-			required:             ['user_id', 'key_id'],
+			required:             ['user_id', 'id'],
 			additionalProperties: false,
 			properties:           {
 				user_id: {
 					type: 'integer',
 					minimum: 1
 				},
-				key_id: {
+				id: {
 					type: 'integer',
 					minimum: 1
 				}
@@ -139,14 +139,14 @@ router
 	 */
 	.delete((req, res, next) => {
 		validator({
-			required:             ['user_id', 'key_id'],
+			required:             ['user_id', 'id'],
 			additionalProperties: false,
 			properties:           {
 				user_id: {
 					type: 'integer',
 					minimum: 1
 				},
-				key_id: {
+				id: {
 					type: 'integer',
 					minimum: 1
 				}
