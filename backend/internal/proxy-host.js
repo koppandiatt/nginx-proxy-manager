@@ -481,7 +481,7 @@ const internalProxyHost = {
 				let query = proxyHostModel
 					.query()
 					.where('is_deleted', 0)
-					.whereRaw('JSON_CONTAINS(domain_names, ?)', [JSON.stringify(domain_name)])
+					.andWhere(castJsonIfNeed('domain_names'), 'like', '%"' + domain_name + '"%')
 					.allowGraph('[owner,access_list,certificate]')
 					.first();
 
