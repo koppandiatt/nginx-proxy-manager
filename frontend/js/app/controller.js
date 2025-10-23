@@ -77,6 +77,19 @@ module.exports = {
 	},
 
 	/**
+	 * User API Keys Management
+	 *
+	 * @param model
+	 */
+	showUserApiKeys: function (model) {
+		if (Cache.User.isAdmin() || model.get('id') === Cache.User.get('id')) {
+			require(['./main', './user/api-keys'], function (App, View) {
+				App.UI.showModalDialog(new View({model: model}));
+			});
+		}
+	},
+
+	/**
 	 * User Delete Confirm
 	 *
 	 * @param model

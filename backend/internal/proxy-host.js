@@ -466,6 +466,74 @@ const internalProxyHost = {
 			.then((row) => {
 				return parseInt(row.count, 10);
 			});
+	},
+
+	/**
+	 * Find a proxy host by domain name
+	 *
+	 * @param   {Access}  access
+	 * @param   {String}  domain_name
+	 * @returns {Promise}
+	 */
+	getByDomain: (access, domain_name) => {
+		return access.can('proxy_hosts:list')
+			.then((access_data) => {
+				let query = proxyHostModel
+					.query()
+					.where('is_deleted', 0)
+					.whereRaw('JSON_CONTAINS(domain_names, ?)', [JSON.stringify(domain_name)])
+					.allowGraph('[owner,access_list,certificate]')
+					.first();
+
+				if (access_data.permission_visibility !== 'all') {
+					query.andWhere('owner_user_id', access.token.getUserId(1));
+				}
+
+				return query.then(utils.omitRow(omissions()));
+			})
+			.then((row) => {
+				if (!row) {
+					return null;
+				}
+				return internalHost.cleanRowCertificateMeta(row);
+			});
+	},
+
+	/**
+	 * Create or update a proxy host (upsert by domain name)
+	 * If a proxy with the same domain exists, return it without error
+	 *
+	 * @param   {Access}  access
+	 * @param   {Object}  data
+	 * @returns {Promise}
+	 */
+	upsert: (access, data) => {
+		// Check if a proxy host with this domain already exists
+		if (!data.domain_names || !data.domain_names.length) {
+			return Promise.reject(new error.ValidationError('domain_names is required'));
+		}
+
+		const primaryDomain = data.domain_names[0];
+
+		return internalProxyHost.getByDomain(access, primaryDomain)
+			.then((existing) => {
+				if (existing) {
+					// Proxy exists, return it with 200 status indicator
+					return {
+						existing: true,
+						host: existing
+					};
+				} else {
+					// Create new proxy
+					return internalProxyHost.create(access, data)
+						.then((newHost) => {
+							return {
+								existing: false,
+								host: newHost
+							};
+						});
+				}
+			});
 	}
 };
 

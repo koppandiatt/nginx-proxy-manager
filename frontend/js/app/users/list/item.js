@@ -11,6 +11,7 @@ module.exports = Mn.View.extend({
         edit:        'a.edit-user',
         permissions: 'a.edit-permissions',
         password:    'a.set-password',
+        apiKeys:     'a.manage-api-keys',
         login:       'a.login',
         delete:      'a.delete-user'
     },
@@ -29,6 +30,11 @@ module.exports = Mn.View.extend({
         'click @ui.password': function (e) {
             e.preventDefault();
             App.Controller.showUserPasswordForm(this.model);
+        },
+
+        'click @ui.apiKeys': function (e) {
+            e.preventDefault();
+            App.Controller.showUserApiKeys(this.model);
         },
 
         'click @ui.delete': function (e) {

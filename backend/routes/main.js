@@ -28,6 +28,7 @@ router.get('/', (req, res/*, next*/) => {
 router.use('/schema', require('./schema'));
 router.use('/tokens', require('./tokens'));
 router.use('/users', require('./users'));
+router.use('/users/:user_id/api-keys', require('./api_keys'));
 router.use('/audit-log', require('./audit-log'));
 router.use('/reports', require('./reports'));
 router.use('/settings', require('./settings'));

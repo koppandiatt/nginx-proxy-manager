@@ -1,0 +1,109 @@
+<div class="modal-content">
+    <div class="modal-header">
+        <h5 class="modal-title">API Keys for <%= name %></h5>
+        <button type="button" class="close cancel" aria-label="Close" data-dismiss="modal">&nbsp;</button>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-danger" id="error-info" role="alert"></div>
+
+        <!-- New Key Modal (shown after creation) -->
+        <div id="new-key-modal" class="alert alert-success" style="display: none;">
+            <h5>API Key Created Successfully!</h5>
+            <p><strong>Important:</strong> This is the only time you'll see this key. Please copy it now and store it securely.</p>
+            <div class="form-group">
+                <label class="form-label">Your API Key:</label>
+                <input type="text" id="new-key-value" class="form-control" readonly>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary copy-key">Copy to Clipboard</button>
+            <button type="button" class="btn btn-sm btn-secondary close-key-modal">Close</button>
+        </div>
+
+        <!-- Create New API Key Form -->
+        <div id="create-api-key-form">
+            <h6>Create New API Key</h6>
+            <p class="text-muted">API keys allow you to access the API programmatically. They expire after 1 year but auto-renew when used.</p>
+            <form>
+                <div class="form-group">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="e.g., CI/CD Pipeline" required>
+                    <small class="form-text text-muted">A descriptive name to help you identify this key</small>
+                </div>
+                <button type="button" class="btn btn-primary create">Create API Key</button>
+            </form>
+        </div>
+
+        <hr>
+
+        <!-- Existing API Keys List -->
+        <div id="api-keys-list">
+            <h6>Existing API Keys</h6>
+            <% if (apiKeys && apiKeys.length > 0) { %>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Created</th>
+                            <th>Last Used</th>
+                            <th>Expires</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% apiKeys.forEach(function(key) { %>
+                        <tr>
+                            <td><%= key.name %></td>
+                            <td><%= new Date(key.created_on).toLocaleDateString() %></td>
+                            <td><%= key.last_used_on ? new Date(key.last_used_on).toLocaleDateString() : 'Never' %></td>
+                            <td><%= key.expires_on ? new Date(key.expires_on).toLocaleDateString() : 'Never' %></td>
+                            <td>
+                                <button type="button" class="btn btn-sm btn-danger delete-key" data-key-id="<%= key.id %>" data-key-name="<%= key.name %>">
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            <% } else { %>
+                <p class="text-muted">No API keys found. Create one above to get started.</p>
+            <% } %>
+        </div>
+
+        <!-- Usage Instructions -->
+        <hr>
+        <div class="api-usage-info">
+            <h6>How to Use API Keys</h6>
+            <p>Include your API key in the request header:</p>
+            <pre><code>X-Api-Key: npm_your_api_key_here</code></pre>
+
+            <p><strong>Example: Check if a proxy exists</strong></p>
+            <pre><code>curl -H "X-Api-Key: npm_your_api_key_here" \
+  https://your-npm-instance.com/api/nginx/proxy-hosts/check/example.com</code></pre>
+
+            <p><strong>Example: Create or get existing proxy (upsert)</strong></p>
+            <pre><code>curl -X POST \
+  -H "X-Api-Key: npm_your_api_key_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "domain_names": ["example.com"],
+    "forward_host": "10.0.0.100",
+    "forward_port": 3000,
+    "certificate_id": 0,
+    "ssl_forced": false,
+    "caching_enabled": false,
+    "block_exploits": true,
+    "allow_websocket_upgrade": true,
+    "access_list_id": 0,
+    "advanced_config": "",
+    "enabled": true,
+    "http2_support": false,
+    "hsts_enabled": false,
+    "hsts_subdomains": false
+  }' \
+  https://your-npm-instance.com/api/nginx/proxy-hosts/upsert</code></pre>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary cancel" data-dismiss="modal">Close</button>
+    </div>
+</div>

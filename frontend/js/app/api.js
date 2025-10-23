@@ -318,6 +318,36 @@ module.exports = {
          */
         setPermissions: function (id, perms) {
             return fetch('put', 'users/' + id + '/permissions', perms);
+        },
+
+        /**
+         * Get all API keys for a user
+         * @param   {Number}  user_id
+         * @returns {Promise}
+         */
+        getApiKeys: function (user_id) {
+            return fetch('get', 'users/' + user_id + '/api-keys');
+        },
+
+        /**
+         * Create an API key for a user
+         * @param   {Number}  user_id
+         * @param   {Object}  data
+         * @param   {String}  data.name
+         * @returns {Promise}
+         */
+        createApiKey: function (user_id, data) {
+            return fetch('post', 'users/' + user_id + '/api-keys', data);
+        },
+
+        /**
+         * Delete an API key
+         * @param   {Number}  user_id
+         * @param   {Number}  key_id
+         * @returns {Promise}
+         */
+        deleteApiKey: function (user_id, key_id) {
+            return fetch('delete', 'users/' + user_id + '/api-keys/' + key_id);
         }
     },
 
