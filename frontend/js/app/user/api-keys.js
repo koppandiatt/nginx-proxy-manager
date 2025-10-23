@@ -86,6 +86,11 @@ module.exports = Mn.View.extend({
         }
     },
 
+    initialize: function () {
+        this.apiKeys = [];
+        this.isLoaded = false;
+    },
+
     templateContext: function () {
         return {
             apiKeys: this.apiKeys || []
@@ -95,13 +100,18 @@ module.exports = Mn.View.extend({
     onRender: function () {
         this.ui.generalError.hide();
         this.ui.newKeyModal.hide();
-        this.loadApiKeys();
+
+        // Only load API keys on first render
+        if (!this.isLoaded) {
+            this.loadApiKeys();
+        }
     },
 
     loadApiKeys: function () {
         App.Api.Users.getApiKeys(this.model.get('id'))
             .then(response => {
                 this.apiKeys = response;
+                this.isLoaded = true;
                 this.render();
             })
             .catch(err => {
