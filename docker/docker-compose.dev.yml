@@ -86,7 +86,7 @@ services:
       POSTGRES_PASSWORD: 'npmpass'
       POSTGRES_DB: 'npm'
     volumes:
-      - psql_data:/var/lib/postgresql/data
+      - psql_data:/var/lib/postgresql
       - ./ci/postgres:/docker-entrypoint-initdb.d
 
   stepca:

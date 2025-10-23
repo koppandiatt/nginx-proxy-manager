@@ -8,6 +8,11 @@ module.exports = function () {
 			}
 		}
 
+		// Check for API Key in X-Api-Key header
+		if (req.headers['x-api-key']) {
+			res.locals.api_key = req.headers['x-api-key'];
+		}
+
 		next();
 	};
 };

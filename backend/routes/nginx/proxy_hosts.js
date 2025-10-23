@@ -194,4 +194,87 @@ router
 			.catch(next);
 	});
 
+/**
+ * Check if proxy host exists by domain
+ *
+ * /api/nginx/proxy-hosts/check/:domain
+ */
+router
+	.route('/check/:domain')
+	.options((_, res) => {
+		res.sendStatus(204);
+	})
+	.all(jwtdecode())
+
+	/**
+	 * GET /api/nginx/proxy-hosts/check/example.com
+	 *
+	 * Check if a proxy host exists for a given domain
+	 */
+	.get((req, res, next) => {
+		validator({
+			required:             ['domain'],
+			additionalProperties: false,
+			properties:           {
+				domain: {
+					type: 'string',
+					minLength: 1
+				}
+			}
+		}, {
+			domain: req.params.domain
+		})
+			.then((data) => {
+				return internalProxyHost.getByDomain(res.locals.access, data.domain);
+			})
+			.then((host) => {
+				if (host) {
+					res.status(200).send({
+						exists: true,
+						host: host
+					});
+				} else {
+					res.status(200).send({
+						exists: false,
+						host: null
+					});
+				}
+			})
+			.catch(next);
+	});
+
+/**
+ * Upsert proxy host
+ *
+ * /api/nginx/proxy-hosts/upsert
+ */
+router
+	.route('/upsert')
+	.options((_, res) => {
+		res.sendStatus(204);
+	})
+	.all(jwtdecode())
+
+	/**
+	 * POST /api/nginx/proxy-hosts/upsert
+	 *
+	 * Create a proxy host or return existing one if domain already exists
+	 */
+	.post((req, res, next) => {
+		apiValidator(schema.getValidationSchema('/nginx/proxy-hosts', 'post'), req.body)
+			.then((payload) => {
+				return internalProxyHost.upsert(res.locals.access, payload);
+			})
+			.then((result) => {
+				if (result.existing) {
+					// Return existing host with 200 status
+					res.status(200).send(result.host);
+				} else {
+					// Return newly created host with 201 status
+					res.status(201).send(result.host);
+				}
+			})
+			.catch(next);
+	});
+
 module.exports = router;
