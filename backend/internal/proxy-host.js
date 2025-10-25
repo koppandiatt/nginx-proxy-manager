@@ -7,6 +7,7 @@ const internalNginx       = require('./nginx');
 const internalAuditLog    = require('./audit-log');
 const internalCertificate = require('./certificate');
 const {castJsonIfNeed}    = require('../lib/helpers');
+const logger              = require('../logger').nginx;
 
 function omissions () {
 	return ['is_deleted', 'owner.is_deleted'];
@@ -534,6 +535,36 @@ const internalProxyHost = {
 							};
 						});
 				}
+			});
+	},
+
+	/**
+	 * Delete a proxy host by domain name
+	 * Similar to upsert but for deletion
+	 *
+	 * @param   {Access}  access
+	 * @param   {String}  domain
+	 * @returns {Promise}
+	 */
+	deleteByDomain: (access, domain) => {
+		if (!domain || typeof domain !== 'string' || domain.length === 0) {
+			return Promise.reject(new error.ValidationError('domain is required'));
+		}
+
+		return internalProxyHost.getByDomain(access, domain)
+			.then((host) => {
+				if (!host || !host.id) {
+					throw new error.ItemNotFoundError('Proxy host with domain "' + domain + '" not found');
+				}
+
+				return internalProxyHost.delete(access, {id: host.id})
+					.then(() => {
+						return {
+							deleted: true,
+							domain: domain,
+							id: host.id
+						};
+					});
 			});
 	}
 };

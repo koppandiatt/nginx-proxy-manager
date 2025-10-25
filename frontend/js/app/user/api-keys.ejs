@@ -82,12 +82,36 @@
             <p>Include your API key in the request header:</p>
             <pre><code>X-Api-Key: npm_your_api_key_here</code></pre>
 
-            <p><strong>Example: Check if a proxy exists</strong></p>
-            <pre><code>curl -H "X-Api-Key: npm_your_api_key_here" \
+            <div class="accordion mt-3" id="api-examples-accordion">
+                <!-- Example 1: Check if proxy exists -->
+                <div class="card">
+                    <div class="card-header" id="example-check-heading">
+                        <h6 class="mb-0">
+                            <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#example-check" aria-expanded="false" aria-controls="example-check">
+                                <i class="fe fe-chevron-right"></i> Example: Check if a proxy host exists
+                            </button>
+                        </h6>
+                    </div>
+                    <div id="example-check" class="collapse" aria-labelledby="example-check-heading" data-parent="#api-examples-accordion">
+                        <div class="card-body">
+                            <pre><code>curl -H "X-Api-Key: npm_your_api_key_here" \
   https://your-npm-instance.com/api/nginx/proxy-hosts/check/example.com</code></pre>
+                        </div>
+                    </div>
+                </div>
 
-            <p><strong>Example: Create or get existing proxy (upsert)</strong></p>
-            <pre><code>curl -X POST \
+                <!-- Example 2: Create or get existing proxy (upsert) -->
+                <div class="card">
+                    <div class="card-header" id="example-upsert-heading">
+                        <h6 class="mb-0">
+                            <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#example-upsert" aria-expanded="false" aria-controls="example-upsert">
+                                <i class="fe fe-chevron-right"></i> Example: Create or get existing proxy host (upsert)
+                            </button>
+                        </h6>
+                    </div>
+                    <div id="example-upsert" class="collapse" aria-labelledby="example-upsert-heading" data-parent="#api-examples-accordion">
+                        <div class="card-body">
+                            <pre><code>curl -X POST \
   -H "X-Api-Key: npm_your_api_key_here" \
   -H "Content-Type: application/json" \
   -d '{
@@ -107,6 +131,32 @@
     "hsts_subdomains": false
   }' \
   https://your-npm-instance.com/api/nginx/proxy-hosts/upsert</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 3: Delete a proxy host -->
+                <div class="card">
+                    <div class="card-header" id="example-delete-heading">
+                        <h6 class="mb-0">
+                            <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#example-delete" aria-expanded="false" aria-controls="example-delete">
+                                <i class="fe fe-chevron-right"></i> Example: Delete a proxy host
+                            </button>
+                        </h6>
+                    </div>
+                    <div id="example-delete" class="collapse" aria-labelledby="example-delete-heading" data-parent="#api-examples-accordion">
+                        <div class="card-body">
+                            <pre><code>curl -X DELETE \
+  -H "X-Api-Key: npm_your_api_key_here" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "domain": "example.com"
+  }' \
+  https://your-npm-instance.com/api/nginx/proxy-hosts/delete</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
     <div class="modal-footer">

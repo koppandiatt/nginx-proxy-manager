@@ -40,3 +40,75 @@ a:hover {
 .col-login {
     max-width: 48rem;
 }
+
+// API Keys accordion styling
+.api-usage-info {
+    .accordion {
+        .card {
+            border: 1px solid rgba(0, 40, 100, 0.12);
+            margin-bottom: 0.5rem;
+            border-radius: 3px;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        .card-header {
+            padding: 0;
+            background-color: #f8f9fa;
+            border-bottom: 0;
+
+            h6 {
+                margin-bottom: 0;
+            }
+
+            .btn-link {
+                display: block;
+                width: 100%;
+                text-align: left;
+                padding: 0.75rem 1.25rem;
+                color: #495057;
+                text-decoration: none;
+                font-weight: 500;
+
+                &:hover {
+                    color: $primary-color;
+                    text-decoration: none;
+                }
+
+                &:focus {
+                    text-decoration: none;
+                    box-shadow: none;
+                }
+
+                i.fe-chevron-right {
+                    transition: transform 0.2s ease-in-out;
+                    display: inline-block;
+                    margin-right: 0.5rem;
+                }
+
+                &:not(.collapsed) i.fe-chevron-right {
+                    transform: rotate(90deg);
+                }
+            }
+        }
+
+        .card-body {
+            padding: 1rem 1.25rem;
+
+            pre {
+                margin-bottom: 0;
+                background-color: #f8f9fa;
+                border: 1px solid #dee2e6;
+                border-radius: 3px;
+                padding: 0.75rem;
+
+                code {
+                    color: #495057;
+                    font-size: 0.875rem;
+                }
+            }
+        }
+    }
+}

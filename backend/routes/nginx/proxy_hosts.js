@@ -69,6 +69,43 @@ router
 	});
 
 /**
+ * Delete proxy host by domain
+ *
+ * /api/nginx/proxy-hosts/delete
+ */
+router
+	.route('/delete')
+	.options((_, res) => {
+		res.sendStatus(204);
+	})
+	.all(jwtdecode())
+
+	/**
+	 * DELETE /api/nginx/proxy-hosts/delete
+	 *
+	 * Delete a proxy host by domain name
+	 */
+	.delete((req, res, next) => {
+		validator({
+			required:             ['domain'],
+			additionalProperties: false,
+			properties:           {
+				domain: {
+					type:      'string',
+					minLength: 1
+				}
+			}
+		}, req.body)
+			.then((data) => {
+				return internalProxyHost.deleteByDomain(res.locals.access, data.domain);
+			})
+			.then((result) => {
+				res.status(200).send(result);
+			})
+			.catch(next);
+	});
+
+/**
  * Specific proxy-host
  *
  * /api/nginx/proxy-hosts/123
